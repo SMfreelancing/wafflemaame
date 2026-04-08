@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Waffle Mamey | Chennai's Favorite Waffles &amp; Treats</title>
+    <!-- Tailwind CSS with plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Tailwind Configuration (Unified Design System) -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#ff7168",
+                        "background": "#faf9f6",
+                        "secondary": "#755750",
+                        "on-tertiary-container": "#720009",
+                        "on-primary-fixed-variant": "#783100",
+                        "on-tertiary-fixed-variant": "#930010",
+                        "secondary-fixed-dim": "#e5beb5",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2f312f",
+                        "outline": "#8c7164",
+                        "tertiary-fixed-dim": "#ffb3ac",
+                        "on-primary-container": "#5c2400",
+                        "surface-variant": "#e3e2e0",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1a1c1a",
+                        "primary-fixed": "#ffdbcb",
+                        "on-secondary-fixed": "#2b1611",
+                        "tertiary": "#ba1a20",
+                        "surface-dim": "#dbdad7",
+                        "secondary-fixed": "#ffdad2",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e3e2e0",
+                        "secondary-container": "#ffd7ce",
+                        "outline-variant": "#e0c0b1",
+                        "inverse-on-surface": "#f2f1ee",
+                        "on-primary-fixed": "#341100",
+                        "tertiary-fixed": "#ffdad6",
+                        "surface-container-low": "#f4f3f1",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#7a5b54",
+                        "primary-fixed-dim": "#ffb691",
+                        "primary": "#9e4300",
+                        "surface-tint": "#9e4300",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#5c403a",
+                        "on-tertiary-fixed": "#410003",
+                        "primary-container": "#ff7518",
+                        "surface-container": "#efeeeb",
+                        "surface": "#faf9f6",
+                        "on-background": "#1a1c1a",
+                        "on-surface-variant": "#594236",
+                        "surface-container-high": "#e9e8e5",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#faf9f6",
+                        "inverse-primary": "#ffb691",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #9e4300 0%, #ff7518 100%);
+        }
+        .glass-nav {
+            background-color: rgba(250, 249, 246, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        /* Custom Utilities for Animations */
+        .hover-scale-102:hover { transform: scale(1.02); }
+        .active-scale-95:active { transform: scale(0.95); }
+        
+        /* Ensure visibility by default; JS will hide if loaded */
+        .gsap-reveal {
+            opacity: 1;
+            transform: none;
+        }
+        
+        /* Ensure specific fonts are applied if tailwind classes miss */
+        .font-noto-serif { font-family: 'Noto Serif', serif; }
+        .font-plus-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface overscroll-none overflow-x-hidden">
+
+    <!-- App Container -->
+    <div id="app" class="relative">
+
+        <!-- Fixed Top Navigation Bar -->
+        <nav class="fixed top-0 w-full z-50 glass-nav shadow-sm dark:shadow-none transition-all duration-300" id="main-nav">
+            <div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-4">
+                <div class="font-headline text-2xl font-bold italic text-orange-700 dark:text-orange-500 cursor-pointer" onclick="scrollToSection('home')">
+                    Waffle Mamey
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <button onclick="scrollToSection('home')" class="nav-link font-label text-sm uppercase tracking-wide text-orange-800 font-bold border-b-2 border-orange-800 pb-1 hover:scale-102 transition-transform duration-200" data-target="home">Home</button>
+                    <button onclick="scrollToSection('menu')" class="nav-link font-label text-sm uppercase tracking-wide text-stone-600 font-medium hover:scale-102 hover:text-orange-900 transition-transform duration-200" data-target="menu">Menu</button>
+                    <button onclick="scrollToSection('special-orders')" class="nav-link font-label text-sm uppercase tracking-wide text-stone-600 font-medium hover:scale-102 hover:text-orange-900 transition-transform duration-200" data-target="special-orders">Special Orders</button>
+                    <button onclick="scrollToSection('location')" class="nav-link font-label text-sm uppercase tracking-wide text-stone-600 font-medium hover:scale-102 hover:text-orange-900 transition-transform duration-200" data-target="location">Location</button>
+                </div>
+                <div class="flex gap-4">
+                    <button onclick="scrollToSection('special-orders')" class="hidden lg:block bg-surface-container-highest text-on-surface px-6 py-2 rounded-full font-label text-sm font-semibold border border-outline-variant/30 hover:scale-[1.02] transition-all">Pre-order</button>
+                    <button onclick="scrollToSection('menu')" class="signature-gradient text-white px-6 py-2 rounded-full font-label text-sm font-semibold hover:scale-[1.05] shadow-md transition-all active:scale-95">Order Now</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ============================================== -->
+        <!-- SECTION: HOME -->
+        <!-- ============================================== -->
+        <div id="home" class="page-section min-h-screen pt-24 pb-12 flex flex-col items-center justify-center relative">
+            <!-- Hero Header -->
+            <header class="relative w-full max-w-7xl mx-auto px-8 grid md:grid-cols-2 gap-12 items-center mb-12">
+                <div class="z-10 gsap-hero-text">
+                    <span class="inline-block px-4 py-1 mb-6 rounded-full bg-secondary-container text-on-secondary-container font-label text-xs font-bold tracking-widest uppercase">Pallavaram's Finest</span>
+                    <h1 class="font-headline text-6xl md:text-7xl font-bold leading-tight text-on-surface mb-6">
+                        Chennai's Favorite <br/>
+                        <span class="text-primary italic">Waffles &amp; Treats</span>
+                    </h1>
+                    <p class="text-on-surface-variant text-lg max-w-md mb-8 leading-relaxed">
+                        Indulge in our artisanal golden waffles, handcrafted with premium ingredients and served fresh from 5:00 PM to late night.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="scrollToSection('menu')" class="signature-gradient text-white px-8 py-4 rounded-full font-label font-bold text-base hover:scale-[1.02] transition-all shadow-lg">Order Online</button>
+                        <button onclick="scrollToSection('menu')" class="bg-surface-container-high text-on-surface px-8 py-4 rounded-full font-label font-bold text-base hover:scale-[1.02] transition-all">View Full Menu</button>
+                    </div>
+                </div>
+                <div class="relative gsap-hero-img">
+                    <div class="absolute -top-20 -right-20 w-80 h-80 bg-primary-fixed-dim rounded-full blur-3xl opacity-20"></div>
+                    <div class="rounded-xl overflow-hidden shadow-2xl relative -mr-12 md:-mr-24 transform rotate-2">
+                        <img alt="Signature Waffle" class="w-full h-[500px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACGcmyg1t1i9uoUQrTBGNPROodOgKvRead9yr-u0aChs6pQeTAAodpCLLmSJc-_sIfqczPmNmfkaaAwg3fjUcD5dYMrcqZ1e8flO6s1RlBDqPIqESo0SPD_0M_Tw69nnxRbXZF-FAakPq5OctYsaqpg387WyaUT_nsRYc2U-aJWnm-LiLYBW_0sjrhaFw8PQ3XMD4TydH48XBcRWkOmXii6g0_6e-NVgFtB921Gro6vmc6M_Q82Q9aJPHl_BQ-kj8TwT_B2iVgfd_V"/>
+                    </div>
+                    <div class="absolute bottom-10 -left-10 bg-surface-container-lowest p-6 rounded-lg shadow-xl max-w-[200px] transform -rotate-3 border border-outline-variant/10">
+                        <div class="flex text-tertiary mb-2">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="font-headline italic text-sm font-bold">"The best waffles in Chennai, period."</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Info Bar -->
+            <section class="w-full bg-surface-container-low py-8 mt-auto gsap-reveal">
+                <div class="max-w-7xl mx-auto px-8 flex flex-wrap justify-center md:justify-between items-center gap-8">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary text-3xl">schedule</span>
+                        <div>
+                            <p class="font-label text-xs font-bold uppercase text-on-surface-variant">Opening Hours</p>
+                            <p class="font-bold">5:00 PM - 11:30 PM</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary text-3xl">location_on</span>
+                        <div>
+                            <p class="font-label text-xs font-bold uppercase text-on-surface-variant">Find Us</p>
+                            <p class="font-bold">Pallavaram, Chennai</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary text-3xl">local_shipping</span>
+                        <div>
+                            <p class="font-label text-xs font-bold uppercase text-on-surface-variant">Fast Delivery</p>
+                            <p class="font-bold">Within 5km Radius</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- SECTION: MENU -->
+        <!-- ============================================== -->
+        <div id="menu" class="page-section pt-24 pb-20 bg-surface">
+            <!-- Menu Intro -->
+            <header class="max-w-7xl mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-2 items-center gap-12 gsap-reveal">
+                <div class="relative z-10">
+                    <span class="font-label text-primary font-bold tracking-widest uppercase text-xs mb-4 block">Artisanal Selection</span>
+                    <h1 class="font-headline text-6xl md:text-8xl leading-tight text-on-surface mb-6 -ml-1">The Sweet <br/><span class="italic text-primary">Manifesto</span></h1>
+                    <p class="font-body text-lg text-on-surface-variant max-w-md leading-relaxed">Every waffle is a canvas, every topping a brushstroke. Experience freshness carved into every bite of our signature creations.</p>
+                </div>
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
+                        <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3apWFYCD-24to4y8BcAbz9WG7v65RRU1inm5G4p3uUTwDIfEdBDu1UcKB71UWf3SH2qJmvWIlB-Gp9vlFjNSVc_D__X8Jp5yRfHhPbMmwIp9e00Qms7fUqAmF_vB7I-WBpsDUt7AE6fM2I1K8CvElUzkfdO3r7lRX3ayplF1mq7Sdf7R-vyWfIml_pvjqDpdOotU6YGUzpJvfqBAn3hP4UA7nl5PCQdUx37xWk4cryUf_Ol2nJNf0jfrDu0FZrBEIr2seFe3v51dG"/>
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 bg-surface-container-lowest p-8 rounded-lg shadow-xl hidden lg:block border border-outline-variant/10">
+                        <p class="font-headline text-2xl italic text-secondary">"Crispy outside, <br/>cloud-like inside."</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Signature Waffles (Bento Style) -->
+            <section class="bg-surface-container-low py-24 gsap-reveal">
+                <div class="max-w-7xl mx-auto px-8">
+                    <div class="flex justify-between items-end mb-16">
+                        <div>
+                            <h2 class="font-headline text-4xl mb-2">Signature Waffles</h2>
+                            <p class="font-body text-on-surface-variant">Our crown jewels, baked fresh to order using heirloom recipes.</p>
+                        </div>
+                        <span class="material-symbols-outlined text-4xl text-primary-container" data-icon="restaurant_menu">restaurant_menu</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                        <!-- Popular Item Large -->
+                        <div class="md:col-span-8 group relative overflow-hidden rounded-lg bg-surface-container-lowest shadow-sm transition-all duration-300 hover:shadow-lg">
+                            <div class="flex flex-col md:flex-row h-full">
+                                <div class="md:w-1/2 overflow-hidden">
+                                    <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDNaXtgg5mlZaRs_2i-86VGOd7VHESWAX8OO6qyrRvw56OqAbTweOTVe3LMooBU2asUL6oI9ZSIhrd0gbWklOZ6i3_URlxvcwUjuwrQtuLyCQKNziUOqLNStxBYWfFkUXZyqK3ErxNSIaK_cYTV0HFd847stHvK0GOhxjefgajCJoZG8y91esrRth9Gqr3v1GIZffxaY394vZ6immPIIi31AbHD0OskPaOmM6pcjf4gHa3OzRdX_g71VdBdaazfo0EOHFwcda3Ib9q"/>
+                                </div>
+                                <div class="p-8 md:w-1/2 flex flex-col justify-center">
+                                    <div class="flex items-center gap-2 mb-4">
+                                        <span class="bg-tertiary text-on-tertiary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Popular</span>
+                                        <div class="flex text-primary">
+                                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                        </div>
+                                    </div>
+                                    <h3 class="font-headline text-3xl mb-3">Nutella indulgence</h3>
+                                    <p class="text-on-surface-variant mb-6 leading-relaxed">Thick Belgian waffle smothered in premium hazelnut cocoa spread, topped with hand-picked strawberries and a cloud of fresh whipped cream.</p>
+                                    <div class="mt-auto flex justify-between items-center">
+                                        <span class="font-headline text-2xl text-primary">₹280</span>
+                                        <button class="bg-surface-container-highest p-3 rounded-full hover:bg-primary hover:text-on-primary transition-colors">
+                                            <span class="material-symbols-outlined">add</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Small Item -->
+                        <div class="md:col-span-4 bg-surface-container-lowest rounded-lg p-6 flex flex-col shadow-sm transition-all duration-300 hover:shadow-lg group">
+                            <div class="h-48 rounded-md overflow-hidden mb-6">
+                                <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbwGnEn1-eSIQUtcs-obL2tNlR12tR2H6PSMBfduL4D8NyLBq-z0KJKhEBhb4t9VVdm9QmhIRKjzUnoz-1uuCVPHCpqFpZO7Ck-uH7tMNjTIDFpwXUtAUz6U0JeJw3vp4K7eIc4ZvaoE2ilpoRoBvBImYzKiNRYABs7ABMPh43g1EL6gd3Dp4XqbJTzSMoKING4j4kRPb-7leS4OTTd3H8LnhGEgwrfWUU4vKF5xy6rzq9HRpyi4WkaCU7hfctHlGJRUcTbNTMT9KA"/>
+                            </div>
+                            <h3 class="font-headline text-xl mb-2">The Classic Gold</h3>
+                            <p class="text-sm text-on-surface-variant mb-6 line-clamp-2">The original buttermilk waffle served with farm-fresh butter and organic maple syrup.</p>
+                            <div class="mt-auto flex justify-between items-center">
+                                <span class="font-headline text-xl text-primary">₹180</span>
+                                <button class="bg-surface-container-highest p-2 rounded-full hover:bg-primary hover:text-on-primary transition-colors">
+                                    <span class="material-symbols-outlined">add</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Medium Item 1 -->
+                        <div class="md:col-span-6 bg-surface-container-lowest rounded-lg p-6 flex items-center gap-6 shadow-sm transition-all duration-300 hover:shadow-lg group">
+                            <div class="w-32 h-32 rounded-lg overflow-hidden shrink-0">
+                                <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgy3pvzrtWHG5jGZ93wEkUOdD2TITm4fUMYsuQz_-v-_A_NMuuJP9lMi14lXkJL8JW7G3Y4-JAuOFJ6XKVcMY6A9Z6DVHKSRsHdxeOppbgDH_xrnEoibbVLA0ikulW0QoZZ1EUrItpUyHwb8PBB5EBo0xy3cjj8GxTtHu5lN8gVQHvuFNnSWR59XPsSAE1MxxosD66d6ylIiGqGrl4vyxNnxXNJ0hOsM482XLFCE57FeTMmHazhbRijcpkZSbu3cHW5d5a3NQAo0nT"/>
+                            </div>
+                            <div class="flex-grow">
+                                <h3 class="font-headline text-xl mb-1">White Chocolate Silk</h3>
+                                <p class="text-sm text-on-surface-variant mb-4">Creamy white chocolate drizzle with toasted almond flakes.</p>
+                                <span class="font-headline text-lg text-primary">₹240</span>
+                            </div>
+                            <button class="bg-surface-container-highest p-2 rounded-full hover:bg-primary hover:text-on-primary transition-colors">
+                                <span class="material-symbols-outlined">add</span>
+                            </button>
+                        </div>
+
+                        <!-- Medium Item 2 -->
+                        <div class="md:col-span-6 bg-surface-container-lowest rounded-lg p-6 flex items-center gap-6 shadow-sm transition-all duration-300 hover:shadow-lg group">
+                            <div class="w-32 h-32 rounded-lg overflow-hidden shrink-0">
+                                <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVMwjvaex13rWNEeVsNwtslMaFMRkQNvQPuwads9vTqido92CME-OnXU3j86UxDeIOos1AgMJFflv3LIe4Vmq1aW0QGkcsspFH6JfAcFSvTH1XxWkQXdf1aVgF3iVEt4AgO8jC1qlOHAzB1CqHojbZjqtwFIjjLz_tjEsLNPDrxZxQ9OWUWFRsZUogIo_C5izGmKkor0bZA8HnXl5Mlnvtrol319X6TdrbEE1ENIM_A9GPQsoi0nsT03LMDbgxj-5l0fKWmkFfE9g1"/>
+                            </div>
+                            <div class="flex-grow">
+                                <h3 class="font-headline text-xl mb-1">Mocha Crunch</h3>
+                                <p class="text-sm text-on-surface-variant mb-4">Coffee-infused batter with dark chocolate chips and sea salt.</p>
+                                <span class="font-headline text-lg text-primary">₹220</span>
+                            </div>
+                            <button class="bg-surface-container-highest p-2 rounded-full hover:bg-primary hover:text-on-primary transition-colors">
+                                <span class="material-symbols-outlined">add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Quick Snacks & Beverages -->
+             <section class="bg-surface py-24 px-8 max-w-7xl mx-auto gsap-reveal">
+                <h2 class="font-headline text-5xl font-bold text-center mb-16">Quick Savory &amp; Brews</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    
+                    <!-- Savory List -->
+                    <div class="space-y-8">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="h-1 w-12 bg-primary"></div>
+                            <h3 class="font-headline text-3xl italic">Savory Bites</h3>
+                        </div>
+                        
+                        <div class="flex justify-between items-start group">
+                            <div class="max-w-[70%]">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h4 class="font-plus-jakarta font-bold text-lg">Veg Fried Momos</h4>
+                                    <span class="bg-tertiary/10 text-tertiary text-[10px] font-bold px-2 py-0.5 rounded uppercase">House Special</span>
+                                </div>
+                                <p class="text-sm text-on-surface-variant leading-relaxed">Crispy hand-folded dumplings stuffed with farm-fresh garden vegetables and served with a spicy mamey-infused dip.</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-headline text-xl text-secondary block mb-1">₹140</span>
+                                <button class="text-primary font-bold text-sm tracking-widest uppercase hover:underline">Add</button>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-start group">
+                            <div class="max-w-[70%]">
+                                <h4 class="font-plus-jakarta font-bold text-lg mb-2">Cheesy Peri-Peri Fries</h4>
+                                <p class="text-sm text-on-surface-variant leading-relaxed">Hand-cut potato fries tossed in our signature spice blend and smothered in melted artisanal cheese.</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-headline text-xl text-secondary block mb-1">₹120</span>
+                                <button class="text-primary font-bold text-sm tracking-widest uppercase hover:underline">Add</button>
+                            </div>
+                        </div>
+                         
+                        <div class="flex justify-between items-start group">
+                            <div class="max-w-[70%]">
+                                <h4 class="font-plus-jakarta font-bold text-lg mb-2">Crispy Paneer Bites</h4>
+                                <p class="text-sm text-on-surface-variant leading-relaxed">Golden-fried spiced paneer cubes served with refreshing mint chutney.</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-headline text-xl text-secondary block mb-1">₹140</span>
+                                <button class="text-primary font-bold text-sm tracking-widest uppercase hover:underline">Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Beverages List -->
+                    <div class="bg-surface-container-low rounded-lg p-10 shadow-sm border border-outline-variant/10">
+                        <h3 class="font-headline text-3xl mb-8 border-b-2 border-primary/20 pb-4 inline-block">Chilled &amp; Brewed</h3>
+                        <div class="space-y-6">
+                            
+                            <div class="flex items-center gap-4 border-b border-outline-variant/30 pb-4">
+                                <div class="w-14 h-14 rounded-full bg-surface-container-highest overflow-hidden shadow-inner">
+                                    <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHugJiU79DmWLgPMg_u67bHpdA3gCGq1Sn_wUbcCWtF4v5cUgOZJyfoZ9xvYJR6rlugAoPS820F2Pzda6UVjagf0ZsJRQygAB1xS2lqgvvu9jlwGocZ4pNvmXYyZEpl4J2nJjjimABEGs4YwUOi_4xIsgEhF5y25F4gKp27kNS-KViO4r8V8Mtmdx1Po3SnotGJYZ1rYUtqDGaL_6fyZnAKrm1j_VnVU0DPFwjy7Agheo4g3TJQWXzsIwsxHuZBJp0Qi_TlRjGlqjS"/>
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold">Classic Cold Brew</h4>
+                                    <p class="text-xs text-on-surface-variant">12-hour steeped Arabica</p>
+                                </div>
+                                <span class="font-headline text-primary font-bold">₹160</span>
+                            </div>
+
+                            <div class="flex items-center gap-4 border-b border-outline-variant/30 pb-4">
+                                <div class="w-14 h-14 rounded-full bg-surface-container-highest overflow-hidden shadow-inner">
+                                    <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzmbN0q3z4nor31R31L2TUIBr2SFsT54ZNIprc4H4qXhojpUyu6PV8o29VGWRfcR9_nWtoYSnOWgckUrqcRYpPgg-xb-1UMyHd6cumIHfW9wtPWdSC55FkZF62kB0bp-ZeFIT_p4DFdY5rP1EIrNd-7GZo5QbRWKL6hK5v_VyPHCxi_a3TCTPADfjc6nqtVWRJ-JZbBRdKUPBNU6IQDT0r4N8J_s4YNoFRXAgeicM0souRlDvBqu7P_tzZUCcYA-WZ-kkdTj89yCAS"/>
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold">Hot Cappuccino</h4>
+                                    <p class="text-xs text-on-surface-variant">Double shot with silky foam</p>
+                                </div>
+                                <span class="font-headline text-primary font-bold">₹140</span>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-full bg-surface-container-highest overflow-hidden shadow-inner">
+                                    <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJLn81-k0NeqSzwBfxAs189_6_lmrpbb3W1BQLNgPZUaY81CUHvLIvpdxo49-Pzbl5J8BhzKB8Hb9crj9IpG4hG74s9bhdOwu8s4ZxvdIGPpgM7L4-Li_jsx8EfugW1C0Ao6ZRqEopI2Zg-UCJAsxp6n25Eo3pTgPjkAAjDLF43JGDu16jAkqEKAkl0DjwgSCKOJZTFQqJl3mLCoPozf7LCLstheTEuFMqRo7hhn-XItCVcnd5LZql5hlymZbf2rppr_NLMYmuwWRW"/>
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold">Fresh Strawberry Shake</h4>
+                                    <p class="text-xs text-on-surface-variant">Seasonal special, strictly fresh</p>
+                                </div>
+                                <span class="font-headline text-primary font-bold">₹210</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- SECTION: SPECIAL ORDERS -->
+        <!-- ============================================== -->
+        <div id="special-orders" class="page-section pt-24 bg-surface-container-low min-h-screen">
+            <!-- Custom Cakes Hero -->
+            <section class="relative px-8 py-16 overflow-hidden max-w-7xl mx-auto gsap-reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="z-10">
+                        <span class="inline-block px-4 py-1 rounded-full bg-tertiary/10 text-tertiary font-label text-xs font-bold uppercase tracking-widest mb-6">Elevated Celebrations</span>
+                        <h1 class="font-headline text-5xl md:text-7xl mb-6 leading-tight">Artisanal <span class="italic text-primary">Custom Cakes</span></h1>
+                        <p class="font-body text-lg text-on-surface-variant max-w-lg mb-8 leading-relaxed">
+                            Handcrafted with premium ingredients, our special orders bring the gourmet Waffle Mamey experience to your doorstep.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button class="px-8 py-4 rounded-full signature-gradient text-white font-label font-bold flex items-center gap-2 hover:scale-[1.02] shadow-lg transition-transform">
+                                Start Custom Order
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </button>
+                            <div class="flex items-center gap-3 px-6 py-4 rounded-full bg-surface-container-highest border border-outline-variant/20">
+                                <span class="material-symbols-outlined text-primary">call</span>
+                                <span class="font-label font-bold text-on-surface">+91 80723 39437</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="rounded-xl overflow-hidden shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
+                            <img class="w-full aspect-square object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo9PThkFQ-tQ8RVCMYXc_ytab6iqXd5e7Nrb5jNnaiCy026ImSiQvwWCmMb_3jyunh05iIxTqFUbjPAQCXWildbIHHIdNTQ1LEmTmVKSMo4H-qIw5kWNlI4ImWvRIaMHCBAl-tzdrGU3-AgJ7Pq_P_cJbzJMTkmqcOxQNmI_WrNR3JAzQQ3-awwhHf15CGr_vyN_dTcukD3cubf8nQ7j40FVmHkkkozDXO5wtqYF3Qo8uTvp8AMQIuwo6jkEE3yZPbRyayMedXBT5G"/>
+                        </div>
+                        <div class="absolute -bottom-10 -left-10 w-64 h-64 rounded-xl overflow-hidden shadow-xl -rotate-6 hidden md:block">
+                            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1MiNUsD_BML19_080AXeydJFnhXlxWlLzb_aq58594SG_MMn9v9RBa45SUfsfT7WF1OVAxxpX7tucZk8LnL5wc-NOrJr-JER_KvXFuEOn8lG8eEw8MJv4iGqvvSOP1M9F8pP0C-BdwVIb4_ch6AwrZ9LYXtp9HO4YZMNVLnfSXg428NH5B1-zsY_60a468UgWYaKptECO5tWNLjQTFOMFJTRVR6xmZWRzAekd05ww_g5aa5AMncOYs45mnLpxT5qEbJ6jHYJ-ff20"/>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pre-order Grid -->
+            <section class="py-24 px-8 overflow-hidden bg-surface gsap-reveal">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="font-headline text-4xl mb-2">Pre-order Popular Items</h2>
+                        <p class="font-body text-on-surface-variant">Secure your favorites before our 5:00 PM - 11:30 PM shift sells out.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Item 1 -->
+                        <div class="group bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:shadow-md transition-all">
+                            <div class="aspect-[4/5] rounded-lg overflow-hidden mb-4 relative">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBF3rsYyN02O2fYWrkcYQ4zXOx2Qd8ffw-TehrhqC1-cj-Aw5d8UWOiRRqYZxawxmzGUz_TT5FoPCfZYozM8sDcYnFTfqduhiUyTvb1SLEPmAqqvX2_9V6NPMtKrHJ-4vrcpDrZRtqzNwsn0xzLahGRRe016P04TF9ZeXk59NQVmvW0I2nxUVuFcLB6LYuIw-ZbK_h4muRGqCUMLHYsB_A9fWPMhK14fkLtuWuy8ql1_N9kgZEEdbEMQs-m2555_ElBo5zbbdk0xUsg"/>
+                                <div class="absolute top-4 left-4">
+                                    <span class="bg-tertiary text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase shadow">Best Seller</span>
+                                </div>
+                            </div>
+                            <h4 class="font-headline text-lg mb-1">Double Dark Chocolate</h4>
+                            <p class="text-sm text-on-surface-variant mb-4">Rich Belgian waffle with 70% cocoa drizzle.</p>
+                            <button class="w-full py-2.5 rounded-full border border-primary text-primary font-label text-sm font-bold hover:bg-primary hover:text-white transition-colors">Add to Pre-order</button>
+                        </div>
+                        <!-- Item 2 -->
+                        <div class="group bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:shadow-md transition-all">
+                            <div class="aspect-[4/5] rounded-lg overflow-hidden mb-4 relative">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA50wmYjaTrC2vGZfywmfQ2uUkFuvpmiWbsrFMPmVp8tJ1MREBurigjms5X2r5WBGTSpWzmC1hWNj0dkB_YdgMooFzYFIksJ7Cf2ZLFKDofOCiU5TPHtli43HlsAV69vuMM-jZPyuv7cj74PVCAzbMt8rmt4XPN46aaBEUO7v4C_iogbUqTRkTOkrCXP8fyfBm7b55m2QxQ_nb0MlTriJRvgX-yD8-oWwVX2sp89DS20jTReb-vQQCZL1hwLfzGT-eE2aenBPmCOTy0"/>
+                                <div class="absolute top-4 left-4">
+                                    <span class="bg-primary text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase shadow">Signature</span>
+                                </div>
+                            </div>
+                            <h4 class="font-headline text-lg mb-1">Signature Mamey Bliss</h4>
+                            <p class="text-sm text-on-surface-variant mb-4">Fresh local mamey with wild honey.</p>
+                            <button class="w-full py-2.5 rounded-full border border-primary text-primary font-label text-sm font-bold hover:bg-primary hover:text-white transition-colors">Add to Pre-order</button>
+                        </div>
+                        <!-- Item 3 -->
+                        <div class="group bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:shadow-md transition-all">
+                            <div class="aspect-[4/5] rounded-lg overflow-hidden mb-4 relative">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx5MH3iTq0hPql09NU6NoErV_oQoVUrOw3M5wTgKHsgOf1yMMPIUG_l-unPhOJGB-KOzKk9g_0RMtx8JN0R_qX5p2R2PZh4N0dbZL2-1uuCSex0mCEsXXzJbszBvTRXaEBbQGRQ8CGuqxhn7oCz_InV71hFPTekr5OKC1VUrHQ8bNJX-m4sp-hvFm-ax7jHVbPOQFvIquNka4Hnx7Fz2lNA_fPG-0r26OzKKfdb3dEpLyONGMZvswLf-SnZ_VTO7517_Jnrz-6Rdvh"/>
+                            </div>
+                            <h4 class="font-headline text-lg mb-1">Lotus Biscoff Crunch</h4>
+                            <p class="text-sm text-on-surface-variant mb-4">Cookie butter cream &amp; biscuit crumble.</p>
+                            <button class="w-full py-2.5 rounded-full border border-primary text-primary font-label text-sm font-bold hover:bg-primary hover:text-white transition-colors">Add to Pre-order</button>
+                        </div>
+                        <!-- Item 4 -->
+                        <div class="group bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:shadow-md transition-all">
+                            <div class="aspect-[4/5] rounded-lg overflow-hidden mb-4 relative">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOa-44tDd0JTomVasgqEdV6TToIAEvQ1TwDrll7ubp3TWfiw0gOgUjZPT2NEq7ZvrTcIvjOkpcCZ2VTvoXTOuG5n2aCU85Pyrqj9AFeiaHpPG1VNPdmxlyCfgMgsSM4uIqbHuZn4LbBul40hnag-5GgTWi_m6PsIwhLSvBkaI9rK_v1FFKNopVN0ws9ZD8I_WPOjgEMm6FKLg0BPxUxbVxqm8TNoV6ZqieoOqLE_6VjvOkKSsWq-5g_8osw9skZklzGPZKNw2Ww1N1"/>
+                            </div>
+                            <h4 class="font-headline text-lg mb-1">White Choco Velvet</h4>
+                            <p class="text-sm text-on-surface-variant mb-4">Silky white chocolate &amp; red berries.</p>
+                            <button class="w-full py-2.5 rounded-full border border-primary text-primary font-label text-sm font-bold hover:bg-primary hover:text-white transition-colors">Add to Pre-order</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- SECTION: LOCATION  -->
+        <!-- ============================================== -->
+        <div id="location" class="page-section bg-surface-container-low min-h-screen pt-24 pb-12 flex flex-col items-center justify-center">
+            
+            <section class="w-full max-w-7xl mx-auto px-8 relative overflow-hidden rounded-3xl shadow-2xl mb-12 gsap-reveal">
+                <div class="absolute inset-0 z-0">
+                    <div class="w-full h-full bg-stone-900 opacity-80 absolute inset-0 mix-blend-multiply"></div>
+                    <img alt="Store Background" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwvdsyolJQ_NhN7pwJv1RddIcLTg7wZXFmBEmzHLIsAqhoz16lXqaOVofljZTZA1DIf7uUVFOnydcPNCw0SXR4QzLi0atHqoGKWwfydo61Zh3VFCyBPDqQeyTAuzAgWu9cEOGXYdasXo8WUii6DFAg9tE0uu43vwb_JlH9vpoB5fVopF4cM4MN2yUaqBgJpF115Jw6Nm0SC7mHD0mrdnCMaUPHGT0BSy7i_YHGzx2Zuugm70csSbvc0wtvT9ncfhVzCg2aC2NZkPJc"/>
+                </div>
+                
+                <div class="relative z-10 text-center text-white py-20 px-8">
+                    <h2 class="font-headline text-5xl md:text-6xl font-bold mb-12 italic">Visit the Hub</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-12 text-left mb-16 max-w-4xl mx-auto">
+                        <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 hover:bg-white/20 transition-colors">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="bg-primary-container p-3 rounded-full">
+                                    <span class="material-symbols-outlined text-white text-3xl">map</span>
+                                </div>
+                                <h3 class="font-headline text-3xl font-bold">Our Spot</h3>
+                            </div>
+                            <p class="text-stone-200 leading-relaxed text-lg mb-4">No 3/18, Tannery Street,<br/>Pallavaram, Chennai 600043</p>
+                            <a class="inline-block px-6 py-2 rounded-full border border-primary-container text-primary-container font-bold hover:bg-primary-container hover:text-white transition-all" href="https://maps.google.com/?q=Pallavaram+Chennai" target="_blank">Get Directions</a>
+                        </div>
+                        
+                        <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 hover:bg-white/20 transition-colors">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="bg-primary-container p-3 rounded-full">
+                                    <span class="material-symbols-outlined text-white text-3xl">alarm</span>
+                                </div>
+                                <h3 class="font-headline text-3xl font-bold">Evening Vibes</h3>
+                            </div>
+                            <p class="text-stone-200 leading-relaxed text-lg mb-4">Every Day<br/>5:00 PM - 11:30 PM</p>
+                            <p class="inline-block px-4 py-1 bg-tertiary/80 text-white rounded font-bold text-sm">Late Night Cravings Sorted</p>
+                        </div>
+                    </div>
+                    
+                    <div class="max-w-2xl mx-auto bg-black/40 backdrop-blur-xl p-8 rounded-2xl border border-white/10">
+                        <h3 class="font-headline text-2xl mb-4">Pallavaram Delivery</h3>
+                        <p class="mb-6 text-stone-300">We deliver hot, crispy waffles across Pallavaram and surrounding neighborhoods. Free delivery on orders over ₹499.</p>
+                        <button class="signature-gradient text-white px-12 py-4 rounded-full font-label font-bold text-lg hover:scale-[1.02] transition-transform shadow-xl active:scale-95">
+                            Order for Delivery Now
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Footer -->
+            <footer class="w-full mt-auto border-t border-stone-200/15 bg-surface-container-highest">
+                <div class="max-w-7xl mx-auto px-8 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div class="text-center md:text-left">
+                        <div class="font-headline italic font-bold text-2xl text-primary mb-2">Waffle Mamey</div>
+                        <p class="font-body text-sm leading-relaxed text-on-surface-variant max-w-md">
+                            © 2023 Waffle Mamey. No 3/18, Tannery Street, Pallavaram | +91 80723 39437
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-6 md:gap-8">
+                        <a class="font-label font-bold text-sm uppercase tracking-wider text-stone-500 hover:text-primary transition-colors" href="#">Privacy</a>
+                        <a class="font-label font-bold text-sm uppercase tracking-wider text-stone-500 hover:text-primary transition-colors" href="#">Terms</a>
+                        <a class="font-label font-bold text-sm uppercase tracking-wider text-stone-500 hover:text-primary transition-colors" href="#">Instagram</a>
+                        <a class="font-label font-bold text-sm uppercase tracking-wider text-stone-500 hover:text-primary transition-colors" href="#">WhatsApp</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+    </div>
+
+    <!-- Main Application Logic (GSAP + Navigation) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Initial Animations
+            gsap.from(".gsap-hero-text > *", {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: "power3.out",
+                delay: 0.2
+            });
+
+            gsap.from(".gsap-hero-img", {
+                scale: 0.9,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power2.out",
+                delay: 0.5
+            });
+
+            // 2. Scroll Reveal Animations (Hide only if JS loads)
+            const revealElements = document.querySelectorAll(".gsap-reveal");
+            revealElements.forEach((el) => {
+                // Initial state set via GSAP to ensure a clean animation
+                gsap.set(el, { opacity: 0, y: 30 });
+                
+                gsap.to(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: "power2.out",
+                    clearProps: "all"
+                });
+            });
+
+            // 3. Navbar Styling on Scroll
+            const nav = document.getElementById('main-nav');
+            const handleNavBackground = () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-md');
+                    nav.style.backgroundColor = "rgba(250, 249, 246, 0.95)";
+                } else {
+                    nav.classList.remove('shadow-md');
+                    nav.style.backgroundColor = "rgba(250, 249, 246, 0.8)";
+                }
+            };
+            window.addEventListener('scroll', handleNavBackground);
+            handleNavBackground(); // Initial call
+
+            // 4. Setup Scroll Spy for Navigation Highlighting
+            const sections = document.querySelectorAll('.page-section');
+            const navButtons = document.querySelectorAll('.nav-link');
+
+            const highlightActiveSection = () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    // Trigger highlight when current section passes 1/3 viewport height
+                    if (window.scrollY >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navButtons.forEach(btn => {
+                    btn.classList.remove('text-orange-800', 'border-b-2', 'border-orange-800');
+                    btn.classList.add('text-stone-600');
+                    
+                    if (btn.getAttribute('data-target') === current) {
+                        btn.classList.add('text-orange-800', 'border-b-2', 'border-orange-800');
+                        btn.classList.remove('text-stone-600');
+                    }
+                });
+            };
+            window.addEventListener('scroll', highlightActiveSection);
+            highlightActiveSection(); // Initial call
+        });
+
+        // 5. Smooth Scrolling Function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const navHeight = 80;
+                const targetY = section.offsetTop - navHeight;
+                
+                window.scrollTo({
+                     top: targetY,
+                     behavior: "smooth"
+                });
+            }
+        }
+    </script>
+</body>
+</html>
